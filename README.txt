@@ -7,7 +7,7 @@ All game logic, fonts and 3D graphics are included. No server or login needed.
 
 CONTROLS
 Press Space, W, Up Arrow, click or tap to flap. P pauses and resumes.
-Fly between stone gates for one point each. Grab coins for extra points.
+Fly between signal towers for one point each. Grab coins for extra points.
 The best score is kept locally when the browser allows storage for local files.
 
 EDIT IN VS CODE
@@ -19,10 +19,11 @@ npm run build and reopen FlapRush-Offline.html. No shell scripts are required.
 SOURCE
 src/main.js      Controls, audio, score and game states
 src/flight.js    Physics and collisions
-src/bird.js      Bird model and animation
-src/world.js     Islands and scenery
+src/bird.js      Eagle animation
+src/world.js     Alpine scenery and mist
 src/gates.js     Gates and coins
 src/render.js    Babylon.js and software rendering
 src/index.html   Interface template
 src/game.css     Interface styling
-assets/          Fonts and third-party licenses
+assets/          Artwork, fonts and third-party licenses
+

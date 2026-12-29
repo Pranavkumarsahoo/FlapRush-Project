@@ -7,7 +7,7 @@ const bundle = await build({
   format:'iife', write:false, target:'es2020'
 })
 const game = bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')
-const css = text('src/game.css').replace(/url\((fonts\/[\w.-]+)\)/g, (_,file) =>
+const css = text('src/game.css').replace(/url\((\w+\.png)\)/g,(_,file)=>'url(data:image/png;base64,'+readFileSync('assets/'+file).toString('base64')+')').replace(/url\((fonts\/[\w.-]+)\)/g, (_,file) =>
   'url(data:font/woff2;base64,'+readFileSync('assets/'+file).toString('base64')+')')
 const licenses = ['engine-license.txt','fonts/titan.txt','fonts/nunito.txt']
   .map(name => name+'\n'+text('assets/'+name)).join('\n\n')

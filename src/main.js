@@ -1,10 +1,10 @@
 import {loop,resize,aspect,canvas,model,heightAt} from './render.js'
 import {landscape} from './world.js'
-import {chick} from './bird.js'
+import {eagle} from './bird.js'
 import {newRun,flap,advance,stepSize} from './flight.js'
 import {course} from './gates.js'
 const $=id=>document.getElementById(id)
-const bg=landscape(),hero=chick(),drawGates=course()
+const bg=landscape(),hero=eagle(),drawGates=course()
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const lerp=(a,b,v)=>a+(b-a)*v
 function read(key){try{return localStorage.getItem('flaprush.'+key)}catch{return null}}
@@ -49,13 +49,13 @@ document.addEventListener('fullscreenchange',()=>{
  icon('screen',full?'collapse':'expand',full?'Exit fullscreen':'Enter fullscreen')
  resize()
 })
-const pool=Array.from({length:34},(_,i)=>{
- const mesh=model('Trail',null,30,b=>b(0,0,0,1,1,1,i<17?0xffffff:i%2?0xffd32b:0xff9423))
+const pool=Array.from({length:17},(_,i)=>{
+ const mesh=model('Trail',null,30,b=>b(0,0,0,1,1,1,i%2?0xffd32b:0xff9423))
  mesh.setEnabled(false)
  return {mesh,life:0}
 })
 function particle(x,y,vx,vy,duration,size,bright=false,stretch=1){
- const p=pool.slice(bright?17:0,bright?34:17).find(p=>p.life<=0)
+ const p=pool.find(p=>p.life<=0)
  if(!p)return
  p.mesh.setEnabled(true)
  p.mesh.position.set(x,y,.85)
@@ -69,7 +69,7 @@ function burst(x,y){
  }
 }
 function clear(){for(const p of pool){p.life=0;p.mesh.setEnabled(false)}}
-let f=newRun(),mode='home',prev=0,clock=1.2,acc=0,pulse=0,trail=0,hitTime=0,originalBest=best
+let f=newRun(),mode='home',prev=0,clock=1.2,acc=0,pulse=0,hitTime=0,originalBest=best
 let scale=1,playerX=0,viewWidth=0
 function fit(){
  resize()
@@ -84,7 +84,7 @@ function home(){
  f=newRun();setMode('home');clear()
 }
 function start(){
- f=newRun();originalBest=best;hitTime=0;acc=0;trail=0
+ f=newRun();originalBest=best;hitTime=0;acc=0
  $('score').textContent='0';clear();setMode('run')
  jump()
 }
@@ -167,15 +167,12 @@ loop(now=>{
  }
  const blend=idle?0:1-Math.pow(1-Math.min(f.time/.43,1),3)
  bg(clock,f.scroll*scale,blend)
- drawGates(f,playerX,scale,clock,viewWidth)
- const size=lerp(Math.min(1.46,aspect*1.82),.427*scale,blend)
+ drawGates(f,idle?viewWidth*2:playerX,scale,clock,viewWidth)
+ const size=lerp(Math.min(1.12,aspect*1.82),.427*scale,blend)
  const x=playerX*blend
- const y=lerp(.55+.12*Math.sin(clock*3.7),f.y*scale,blend)+hitTime*(2.8-11*hitTime)
- hero.pivot.position.set(x,y,0);hero.pivot.scaling.setAll(size)
- hero.bird.rotation.y=lerp(.8+.084*Math.sin(clock*1.45),1.22,blend)
+ const y=lerp(.13+.12*Math.sin(clock*3.7),f.y*scale,blend)+hitTime*(2.8-11*hitTime)
  const tilt=lerp(.024*Math.sin(clock*3.5),clamp(f.vy*.067,-.69,.4),blend)
- hero.pivot.rotation.z=lerp(hero.pivot.rotation.z,tilt,1-Math.exp(-14*dt))-hitTime*.22
- hero.animate(clock,!idle,pulse)
+ hero(x,y,size,tilt-hitTime*1.5,dt,!idle,pulse)
  for(const p of pool){
    if(p.life<=0)continue
    p.life-=dt
@@ -185,10 +182,6 @@ loop(now=>{
    const w=p.size*Math.sqrt(p.life/p.duration)
    p.mesh.scaling.set(w*p.stretch,w,w)
  }
- trail-=dt
- if(trail<0&&!f.hit){
-   trail=idle?.116:.052
-   const r=Math.random()
-   particle(x-size*(idle?1.48:1.04),y+size*(idle?(r-.54)*1.2:(r-.5)*.43),idle?-3.1:-4.26*scale,(r-.5)*.42,idle?.69:.37,idle?.068+Math.random()*.075:.082*scale,false,idle&&r>.55?4.2:1)
- }
 })
+
+

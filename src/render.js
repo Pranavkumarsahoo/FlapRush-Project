@@ -55,22 +55,28 @@ export function resize(){
 }
 resize()
 if(!ctx){
- material=new ShaderMaterial('Voxel paint',scene,{
+ material=new ShaderMaterial('Brushed steel',scene,{
  vertexSource:`
  precision highp float;
  attribute vec3 position;
  attribute vec4 color;
  uniform mat4 worldViewProjection;
- varying vec4 v;
+ varying vec4 v; varying vec3 local;
  void main(){
    gl_Position = worldViewProjection * vec4(position, 1.0);
-   v = color;
+   v = color; local = position;
  }`,
  fragmentSource:`
  precision highp float;
- varying vec4 v;
+ varying vec4 v; varying vec3 local;
  void main(){
-   gl_FragColor = vec4(v.rgb, 1.0);
+   
+   vec2 uv = local.xy + local.z * vec2(.72,.23);
+   float grit = fract(sin(dot(floor(uv*103.),vec2(12.9898,78.233)))*43758.5453);
+   float streak = sin(uv.x*97.+sin(uv.y*2.))*sin(uv.x*43.);
+   float light = .94 + .22*grit + .08*streak + .24*uv.x;
+   vec3 steel = v.rgb*light + vec3(.14,.085,.03)*pow(max(uv.x*.8,0.),5.);
+   gl_FragColor = vec4(mix(steel,v.rgb,step(.85,v.r)),1.0);
  }`
  },{attributes:['position','color'],uniforms:['worldViewProjection']})
  material.backFaceCulling=false
