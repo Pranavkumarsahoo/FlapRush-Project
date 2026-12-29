@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "@babylonjs/core": "^7.54.3",
+    "@fontsource/nunito": "^6.0.1",
+    "@fontsource/titan-one": "^6.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "type": "module",
+  "name": "flap-rush-offline",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test src/flight.test.mjs"
+  }
+}

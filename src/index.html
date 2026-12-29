@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Flap Rush 3D</title>
+<meta name="theme-color" content="#3bbcff">
+<link rel="stylesheet" href="game.css">
+</head>
+<body data-mode="home">
+<svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M3 12H9L16 6V26L9 20H3Z" fill="currentColor"/><path d="M21 11Q25 16 21 21M25 6Q33 16 25 26" fill="none"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M3 12H9L16 6V26L9 20H3Z" fill="currentColor"/><path d="M22 12L29 20M29 12L22 20"/></symbol>
+<symbol id="expand" viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20" fill="none"/></symbol>
+<symbol id="collapse" viewBox="0 0 32 32"><path d="M12 5V12H5M20 5V12H27M20 27V20H27M12 27V20H5" fill="none"/></symbol>
+<symbol id="pause" viewBox="0 0 32 32"><path d="M9 7V25M23 7V25" stroke-width="7"/></symbol>
+<symbol id="triangle" viewBox="0 0 32 32"><path d="M6 5Q6 1 10 3L29 14Q32 16 29 18L10 29Q6 31 6 27Z" fill="white"/></symbol>
+<symbol id="house" viewBox="0 0 32 32"><path d="M3 15L16 4L29 15H26V28H19V19H13V28H6V15Z" fill="currentColor"/></symbol>
+<symbol id="redo" viewBox="0 0 32 32"><path d="M5 12A12 12 0 1 1 6 23" stroke-width="4" fill="none"/><path d="M3 5V14H12Z" fill="currentColor"/></symbol>
+<symbol id="cup" viewBox="0 0 36 36">
+<g stroke="#182b48" stroke-width="2.2" stroke-linejoin="round"><path d="M10 7H3Q3 19 13 19M26 7H33Q33 19 23 19" fill="#ffb313"/><path d="M15 18H21V27H15Z" fill="#ff9a19"/><path d="M9 4H27V11Q27 22 18 22Q9 22 9 11Z" fill="#ffd32b"/><path d="M12 26H24L26 31H10Z" fill="#ffac15"/></g><path d="M12 7H15V15L12 12Z" fill="#fff8ae"/><path d="M24 6V12Q24 19 18 20L24 18L26 12V6Z" fill="#f59b0d"/>
+</symbol>
+</defs>
+</svg>
+<main id="stage">
+<canvas id="world" aria-label="3D flying course. Fly between the gates."></canvas>
+<div class="status"><svg><use href="#cup"/></svg><div>BEST <span id="best">0</span></div></div>
+<div class="tools">
+<button id="audio" class="small" aria-label="Mute sound" title="Mute sound"><svg><use href="#sound"/></svg></button>
+<button id="screen" class="small" aria-label="Enter fullscreen" title="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+<button id="stop" class="small" aria-label="Pause" title="Pause (P)"><svg><use href="#pause"/></svg></button>
+</div>
+<div id="menu">
+<h1 aria-label="Flap Rush"><span class="word" data-word="FLAP">FLAP</span> <span class="word" data-word="RUSH">RUSH</span></h1>
+<div class="start">
+<button id="play" class="primary"><svg><use href="#triangle"/></svg>PLAY</button>
+<div class="tip"><span class="desktop">Click or press <kbd>SPACE</kbd> to flap</span><span class="mobile">Tap anywhere to flap</span></div>
+</div>
+</div>
+<div id="score" aria-live="polite">0</div>
+<div id="modal">
+<div id="card">
+<h2 id="title">Paused</h2>
+<div id="result"><div>SCORE<strong id="total">0</strong></div><div>BEST<strong id="record">0</strong></div></div>
+<div id="note">Fly between the gates</div>
+<div class="actions"><button class="small" id="home" aria-label="Home"><svg><use href="#house"/></svg></button><button class="primary" id="again"><svg><use href="#redo"/></svg><span>RETRY</span></button></div>
+</div>
+</div>
+</main>
+<script src="game.js"></script>
+</body>
+</html>
