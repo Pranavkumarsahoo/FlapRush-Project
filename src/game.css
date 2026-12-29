@@ -50,26 +50,3 @@ strong{display:block;font-size:2.15em;font-weight:400}
 @media(pointer:coarse),(max-width:600px){.desktop{display:none}.mobile{display:block}}
 @media(max-aspect-ratio: 4/5){:root{--box:clamp(39px,11.5vw,56px);--side:4vw}h1{font-size:15vw;top:24%}.start{top:70%}#score{top:12%}[data-mode=run] #screen{display:none}}
 @media(max-height:480px){:root{--box:35px;--line:2px}h1{font-size:13vh}.tip{font-size:14px}.primary{font-size:7vh}.start{top:75%}#card{padding:.8em 1.4em 1.15em}}
-/* Alpine edition */
-body,main{background:#142129;color:#fff;font-family:Arial,sans-serif;font-weight:800}
-#valley,#mist,main:after{position:absolute;pointer-events:none;inset:0}
-#valley{inset:0 -4%;background:center/cover url(valley.png);z-index:-3}
-#mist{width:200vw;background:radial-gradient(ellipse 32% 14% at 45% 65%,#ffdfa74d,transparent),radial-gradient(ellipse 20% 9% at 70% 50%,#fff5d831,transparent);background-size:100vw 100%;z-index:-2}
-main:after{content:'';background:radial-gradient(ellipse,#08151c00 40%,#06121777),linear-gradient(#08141b66,transparent 38%,transparent 55%,#04101799);z-index:-1}
-#eagle{position:absolute;left:50%;top:50%;width:640px;height:640px;transform-origin:0 0;background:url(eagle.png) 0 0/200% 200%;pointer-events:none;filter:drop-shadow(0 6px 8px #130d0866)}
-h1{font:italic 1000 min(12vh,12vw)/1 'Arial Black',Arial,sans-serif;letter-spacing:-.07em;transform:translate(-50%,-50%);filter:drop-shadow(0 4px 16px #0008)}
-.word,.word+.word,h2,#score,.tip,.primary{transform:none;text-shadow:none;-webkit-text-stroke:0}
-.word:before{display:none}
-.word+.word,h2{color:#ffc269}
-button,.status,#card,.actions .small{background:#09161bd9;border:1px solid #ffffff45;border-radius:5px;box-shadow:0 5px 18px #0003;color:white}
-.status,.small{height:clamp(36px,5.7vh,50px);font-size:clamp(14px,2vh,20px);letter-spacing:.09em}
-.small{width:clamp(36px,5.7vh,50px)}
-.primary,.actions .primary{background:linear-gradient(110deg,#ffcc79,#ef9b39);color:#161b1c;border:1px solid #ffdb98;box-shadow:0 5px 28px #12090066;border-radius:4px;font:bold min(3vh,5vw) Arial;letter-spacing:.18em;width:10em;height:2.65em;padding:0;gap:.65em}
-.primary svg{filter:brightness(.15);stroke:none}
-.start{top:77%;gap:2.6vh}
-.tip,#score{text-shadow:0 2px 8px #000,0 1px 2px #000}
-.tip{font:600 clamp(14px,2vh,20px) Arial}
-kbd{background:#111b;color:white;border:1px solid #fff9;border-radius:3px;font:700 .8em Arial;box-shadow:none}
-#modal{background:#07151a66}
-#card{background:#0a161bf2}
-h2{font-weight:900;text-transform:uppercase;font-style:italic}
