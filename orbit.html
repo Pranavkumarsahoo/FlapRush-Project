@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Dash</title><link rel="stylesheet" href="arcade.css">
+<a href="index.html">← Pocket Arcade</a><h1>Orbit Dash</h1><p>Drag or use ← → to dodge the asteroids.</p>
+<output id="status">Score · 0</output>
+<canvas width="360" height="420"></canvas><button>Launch</button>
+<script>
+const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),label=document.querySelector('output'),button=document.querySelector('button')
+let x=180,rocks=[],score=0,last=0,spawn=0,running=false
+const keys=new Set()
+onkeydown=e=>keys.add(e.key)
+onkeyup=e=>keys.delete(e.key)
+onblur=()=>keys.clear()
+const clamp=v=>Math.max(18,Math.min(342,v))
+function steer(e){
+ if(running)x=clamp(e.offsetX*360/canvas.clientWidth)
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);steer(e)}
+canvas.onpointermove=e=>{if(e.buttons)steer(e)}
+button.onclick=()=>{
+ if(running)return
+ running=true;button.disabled=true;button.textContent='In flight'
+ score=spawn=0;x=180;rocks=[];last=performance.now()
+ frame(last)
+}
+function frame(now){
+ const dt=Math.min(.05,(now-last)/1000)
+ last=now
+ x=clamp(x+dt*300*(keys.has('ArrowRight')-keys.has('ArrowLeft')))
+ c.clearRect(0,0,360,420)
+ c.fillStyle='#cccaff'
+ for(let i=0;i<100;i++)c.fillRect(i*137%360,(i*53+now*.05)%420,1+i%2,2)
+ if(running){
+  spawn-=dt
+  if(spawn<=0){
+   rocks.push({x:20+Math.random()*320,y:-22})
+   spawn=Math.max(.32,.83-score*.012)
+  }
+ }
+ for(const rock of rocks){
+  rock.y+=dt*Math.min(360,145+score*6)
+  c.font='32px system-ui'
+  c.fillText('🪨',rock.x-20,rock.y+11)
+  if(Math.hypot(rock.x-x,rock.y-380)<29){
+   running=false;button.disabled=false;button.textContent='Try again'
+  }
+ }
+ while(rocks[0]?.y>440){rocks.shift();score++}
+ c.save();c.translate(x,380);c.rotate(-Math.PI/4)
+ c.font='34px system-ui';c.fillText('🚀',-21,12);c.restore()
+ label.textContent=(!running&&now?'Game over · ':'Score · ')+score
+ if(running)requestAnimationFrame(frame)
+}
+frame(0)
+</script></html>

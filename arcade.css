@@ -1,0 +1,12 @@
+@font-face{font-family:display;src:url(assets/fonts/display.woff2)}
+body{background:radial-gradient(ellipse at top,#2c2857,#0d1020);min-height:100vh;margin:0;color:white;text-align:center;font:16px system-ui}
+a{display:inline-block;color:#72ffdb;padding:18px;font-weight:bold;text-decoration:none}
+h1{font:36px display;margin:0}
+p{margin:10px 15px;color:#dde0ff}
+button{background:#6affd4;color:#14172c;font:bold 17px system-ui;cursor:pointer;border:0;padding:12px 23px;border-radius:12px}
+#status{display:block;margin:14px;font-weight:bold}
+#board,canvas{width:min(92vw,55vh,450px);margin:16px auto}
+#board{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+#board button{aspect-ratio:1.25;padding:0;background:#213a48;color:#78ffdb;font-size:clamp(22px,5vh,44px);border:2px solid #4c878c}
+#board button:disabled{background:#127761}
+canvas{display:block;background:#100e29;border-radius:16px;touch-action:none}

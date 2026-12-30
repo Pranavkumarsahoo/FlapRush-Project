@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gem Pairs</title><link rel="stylesheet" href="arcade.css">
+<a href="index.html">← Pocket Arcade</a><h1>Gem Pairs</h1><p>Find the six matching pairs.</p>
+<output id="status"></output><div id="board"></div><button onclick="reset()">Shuffle &amp; restart</button>
+<script>
+const grid=document.querySelector('#board'),label=document.querySelector('output')
+let timer,first,moves,pairs
+function reset(){
+ clearTimeout(timer)
+ timer=first=null
+ moves=pairs=0
+ label.textContent='Moves · 0'
+ grid.replaceChildren()
+ const gems=['💎','👑','💰','🔮','💍','🪙']
+ const deck=gems.concat(gems)
+ while(deck.length){
+  const gem=deck.splice(Math.floor(Math.random()*deck.length),1)[0]
+  const tile=document.createElement('button')
+  tile.textContent='?'
+  grid.append(tile)
+  tile.onclick=()=>{
+   if(timer)return
+   tile.disabled=true
+   tile.textContent=gem
+   if(!first){first=tile;return}
+   moves++
+   if(first.textContent===gem){pairs++;first=null}
+   else timer=setTimeout(()=>{
+    for(const t of [first,tile]){t.disabled=false;t.textContent='?'}
+    first=timer=null
+   },750)
+   label.textContent=pairs===6?'You won in '+moves+' moves!':'Moves · '+moves+'   /   Pairs · '+pairs
+  }
+ }
+}
+reset()
+</script></html>
